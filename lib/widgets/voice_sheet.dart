@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use -- material_ui migration waits until youtube_player_iframe and speech_to_text move too (see AUTOPILOT.md)
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -59,10 +60,12 @@ class _VoiceSheetState extends State<VoiceSheet> {
           if (s == 'done' || s == 'notListening') setState(() => listening = false);
         },
         onError: (e) {
-          if (mounted) setState(() {
+          if (mounted) {
+            setState(() {
             listening = false;
             status = e.errorMsg == 'error_no_match' ? 'Didn\'t catch that. Tap the mic and try again.' : 'Mic error: ${e.errorMsg}';
           });
+          }
         },
       );
       await tts.setSpeechRate(0.5);
@@ -102,9 +105,12 @@ class _VoiceSheetState extends State<VoiceSheet> {
           }
         });
       },
-      listenFor: const Duration(seconds: 20),
-      pauseFor: const Duration(seconds: 3),
-      listenOptions: SpeechListenOptions(partialResults: true, cancelOnError: true),
+      listenOptions: SpeechListenOptions(
+        partialResults: true,
+        cancelOnError: true,
+        listenFor: const Duration(seconds: 20),
+        pauseFor: const Duration(seconds: 3),
+      ),
     );
   }
 

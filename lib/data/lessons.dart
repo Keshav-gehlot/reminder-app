@@ -49,7 +49,7 @@ class Lesson {
   final int minutes;
 
   String get id =>
-      'lesson-' + title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+      'lesson-${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-')}';
 }
 
 class PracticeLink {
@@ -648,7 +648,7 @@ exiftool evidence.bin
     videoId: 'SEuyruffJTw',
     videoTitle: 'HackTheBox Magic: magic bytes, SQLi and setuid · John Hammond',
     exam: ['CEH v13 · Module 07: Malware Threats (file and static analysis)', 'CEH v13 · Module 01: Ethical hacking concepts (evidence handling)', 'CCSA · Threat Prevention: Threat Emulation and Threat Extraction (true file-type detection)'],
-    practice: [PracticeLink('TryHackMe', 'File Carving', 'https://tryhackme.com/room/filecarving'), PracticeLink('HTB Academy', 'Introduction to Digital Forensics', 'https://academy.hackthebox.com/course/preview/introduction-to-digital-forensics'), PracticeLink('picoCTF', 'Forensics challenges', _pico + '4')],
+    practice: [PracticeLink('TryHackMe', 'File Carving', 'https://tryhackme.com/room/filecarving'), PracticeLink('HTB Academy', 'Introduction to Digital Forensics', 'https://academy.hackthebox.com/course/preview/introduction-to-digital-forensics'), PracticeLink('picoCTF', 'Forensics challenges', '${_pico}4')],
   ),
   Lesson(
     area: 'CTF',
@@ -699,7 +699,7 @@ for k in range(256):
     videoId: 'VodIW2TT_ag',
     videoTitle: 'picoCTF easypeasy: one-time pad with XOR · Martin Carlisle (picoCTF)',
     exam: ['CEH v13 · Module 20: Cryptography', 'CCSA · HTTPS Inspection and VPN encryption concepts'],
-    practice: [PracticeLink('TryHackMe', 'Cryptography Basics', 'https://tryhackme.com/room/cryptographybasics'), PracticeLink('TryHackMe', 'Order (repeating-key XOR)', 'https://tryhackme.com/room/hfb1order'), PracticeLink('HTB', 'Crypto challenges', 'https://app.hackthebox.com/challenges'), PracticeLink('picoCTF', 'Cryptography challenges', _pico + '2')],
+    practice: [PracticeLink('TryHackMe', 'Cryptography Basics', 'https://tryhackme.com/room/cryptographybasics'), PracticeLink('TryHackMe', 'Order (repeating-key XOR)', 'https://tryhackme.com/room/hfb1order'), PracticeLink('HTB', 'Crypto challenges', 'https://app.hackthebox.com/challenges'), PracticeLink('picoCTF', 'Cryptography challenges', '${_pico}2')],
   ),
   Lesson(
     area: 'CTF',
@@ -740,7 +740,7 @@ for k in range(256):
     videoId: 'ZNS115MPsO0',
     videoTitle: 'Reading PCAPs with Wireshark Statistics · Chris Greer',
     exam: ['CEH v13 · Module 08: Sniffing', 'CEH v13 · Module 03: Scanning Networks (spotting scans in traffic)', 'CCSA · Logging and Monitoring (SmartConsole logs and traffic visibility)'],
-    practice: [PracticeLink('TryHackMe', 'Wireshark: The Basics', 'https://tryhackme.com/room/wiresharkthebasics'), PracticeLink('HTB Academy', 'Intro to Network Traffic Analysis', 'https://academy.hackthebox.com/course/preview/intro-to-network-traffic-analysis'), PracticeLink('picoCTF', 'Forensics challenges (PCAPs)', _pico + '4')],
+    practice: [PracticeLink('TryHackMe', 'Wireshark: The Basics', 'https://tryhackme.com/room/wiresharkthebasics'), PracticeLink('HTB Academy', 'Intro to Network Traffic Analysis', 'https://academy.hackthebox.com/course/preview/intro-to-network-traffic-analysis'), PracticeLink('picoCTF', 'Forensics challenges (PCAPs)', '${_pico}4')],
   ),
   Lesson(
     area: 'CTF',
@@ -783,7 +783,7 @@ User-Agent: Mozilla/5.0
     videoId: 'nEQ2LF8RCYE',
     videoTitle: 'Learn web hacking with NahamSec: top 3 skills · Chris Greer',
     exam: ['CEH v13 · Module 02: Footprinting and Reconnaissance', 'CEH v13 · Module 14: Hacking Web Applications', 'CCSA · Threat Prevention: IPS and Application Control (detecting recon)'],
-    practice: [PracticeLink('TryHackMe', 'Burp Suite: The Basics', 'https://tryhackme.com/room/burpsuitebasics'), PracticeLink('TryHackMe', 'Web Application Basics', 'https://tryhackme.com/room/webapplicationbasics'), PracticeLink('HTB Academy', 'Information Gathering - Web Edition', 'https://academy.hackthebox.com/course/preview/information-gathering---web-edition'), PracticeLink('picoCTF', 'Web Exploitation challenges', _pico + '1')],
+    practice: [PracticeLink('TryHackMe', 'Burp Suite: The Basics', 'https://tryhackme.com/room/burpsuitebasics'), PracticeLink('TryHackMe', 'Web Application Basics', 'https://tryhackme.com/room/webapplicationbasics'), PracticeLink('HTB Academy', 'Information Gathering - Web Edition', 'https://academy.hackthebox.com/course/preview/information-gathering---web-edition'), PracticeLink('picoCTF', 'Web Exploitation challenges', '${_pico}1')],
   ),
   Lesson(
     area: 'CTF',
@@ -834,7 +834,7 @@ cursor.execute("SELECT * FROM users WHERE name = %s", (name,))
     videoId: 'wX6tszfgYp4',
     videoTitle: 'What is SQL injection? · PortSwigger Web Security Academy',
     exam: ['CEH v13 · Module 15: SQL Injection', 'CEH v13 · Module 14: Hacking Web Applications', 'CCSA · Threat Prevention: IPS protections for web attacks'],
-    practice: [PracticeLink('TryHackMe', 'SQL Injection', 'https://tryhackme.com/room/sqlinjectionlm'), PracticeLink('TryHackMe', 'SQL Injection Lab', 'https://tryhackme.com/room/sqlilab'), PracticeLink('HTB Academy', 'SQL Injection Fundamentals', 'https://academy.hackthebox.com/course/preview/sql-injection-fundamentals'), PracticeLink('picoCTF', 'Web Exploitation challenges', _pico + '1')],
+    practice: [PracticeLink('TryHackMe', 'SQL Injection', 'https://tryhackme.com/room/sqlinjectionlm'), PracticeLink('TryHackMe', 'SQL Injection Lab', 'https://tryhackme.com/room/sqlilab'), PracticeLink('HTB Academy', 'SQL Injection Fundamentals', 'https://academy.hackthebox.com/course/preview/sql-injection-fundamentals'), PracticeLink('picoCTF', 'Web Exploitation challenges', '${_pico}1')],
   ),
   Lesson(
     area: 'CTF',
@@ -882,7 +882,7 @@ cursor.execute("SELECT * FROM users WHERE name = %s", (name,))
     videoId: 'L5l9lSnNMxg',
     videoTitle: 'Cracking websites with cross-site scripting · Computerphile',
     exam: ['CEH v13 · Module 14: Hacking Web Applications', 'CEH v13 · Module 11: Session Hijacking', 'CCSA · Threat Prevention: IPS web protections and HTTPS Inspection'],
-    practice: [PracticeLink('TryHackMe', 'Intro to Cross-site Scripting', 'https://tryhackme.com/room/xss'), PracticeLink('HTB Academy', 'Cross-Site Scripting (XSS)', 'https://academy.hackthebox.com/course/preview/cross-site-scripting-xss'), PracticeLink('picoCTF', 'Web Exploitation challenges', _pico + '1')],
+    practice: [PracticeLink('TryHackMe', 'Intro to Cross-site Scripting', 'https://tryhackme.com/room/xss'), PracticeLink('HTB Academy', 'Cross-Site Scripting (XSS)', 'https://academy.hackthebox.com/course/preview/cross-site-scripting-xss'), PracticeLink('picoCTF', 'Web Exploitation challenges', '${_pico}1')],
   ),
   Lesson(
     area: 'CTF',
@@ -931,7 +931,7 @@ ls -l /etc/systemd/system/
     videoId: 'RQLNDekr2wg',
     videoTitle: 'chmod and file permissions · Akamai Developers (Linode)',
     exam: ['CEH v13 · Module 06: System Hacking (privilege escalation)', 'CEH v13 · Module 04: Enumeration', 'CCSA · Administrator roles, permissions and Gaia OS hardening (least privilege)'],
-    practice: [PracticeLink('TryHackMe', 'Linux Privilege Escalation', 'https://tryhackme.com/room/linprivesc'), PracticeLink('TryHackMe', 'Common Linux Privesc', 'https://tryhackme.com/room/commonlinuxprivesc'), PracticeLink('HTB Academy', 'Linux Privilege Escalation', 'https://academy.hackthebox.com/course/preview/linux-privilege-escalation'), PracticeLink('picoCTF', 'General Skills challenges', _pico + '5')],
+    practice: [PracticeLink('TryHackMe', 'Linux Privilege Escalation', 'https://tryhackme.com/room/linprivesc'), PracticeLink('TryHackMe', 'Common Linux Privesc', 'https://tryhackme.com/room/commonlinuxprivesc'), PracticeLink('HTB Academy', 'Linux Privilege Escalation', 'https://academy.hackthebox.com/course/preview/linux-privilege-escalation'), PracticeLink('picoCTF', 'General Skills challenges', '${_pico}5')],
   ),
   Lesson(
     area: 'CTF',
@@ -977,6 +977,6 @@ int check(char *input) {
     videoId: 'fTGTnrgjuGA',
     videoTitle: 'Ghidra quickstart: solving a crackme · stacksmashing',
     exam: ['CEH v13 · Module 07: Malware Threats (static and dynamic analysis)', 'CCSA · Threat Prevention: Threat Emulation (sandboxing unknown binaries)'],
-    practice: [PracticeLink('TryHackMe', 'Red Queen Protocol (Ghidra, GDB)', 'https://tryhackme.com/room/redqueenprotocol'), PracticeLink('HTB Academy', 'Reverse Engineering 2', 'https://academy.hackthebox.com/course/preview/reverse-engineering-2'), PracticeLink('picoCTF', 'Reverse Engineering challenges', _pico + '3')],
+    practice: [PracticeLink('TryHackMe', 'Red Queen Protocol (Ghidra, GDB)', 'https://tryhackme.com/room/redqueenprotocol'), PracticeLink('HTB Academy', 'Reverse Engineering 2', 'https://academy.hackthebox.com/course/preview/reverse-engineering-2'), PracticeLink('picoCTF', 'Reverse Engineering challenges', '${_pico}3')],
   ),
 ];

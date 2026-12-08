@@ -24,9 +24,7 @@ String projectKey(String name) {
 
 String newWorkspaceId() {
   final random = Random.secure();
-  return DateTime.now().microsecondsSinceEpoch.toString() +
-      '-' +
-      random.nextInt(1 << 32).toRadixString(16);
+  return '${DateTime.now().microsecondsSinceEpoch}-${random.nextInt(1 << 32).toRadixString(16)}';
 }
 
 DateTime? parseWorkspaceDate(dynamic value) {
@@ -101,7 +99,7 @@ class WorkspaceStore extends ChangeNotifier {
     await syncNow();
 
     _channel = client!
-        .channel('cybertrack-workspace-' + userId)
+        .channel('cybertrack-workspace-$userId')
         .onPostgresChanges(
           event: PostgresChangeEvent.all,
           schema: 'public',
@@ -159,7 +157,7 @@ class WorkspaceStore extends ChangeNotifier {
   }
 
   String get _cacheKey =>
-      'cybertrack.workspace.' + (_userId ?? 'guest');
+      'cybertrack.workspace.${_userId ?? 'guest'}';
 
   List<Map<String, dynamic>> _decode(String raw) {
     final decoded = jsonDecode(raw);
@@ -303,7 +301,7 @@ List<Map<String, dynamic>> seedWorkspace() {
 
   // Start with project workspaces only. Study schedules are always user-created.
   return projects.entries.map((entry) => {
-    'id': 'project-' + projectKey(entry.key),
+    'id': 'project-${projectKey(entry.key)}',
     'kind': 'project',
     'title': entry.key,
     'detail': entry.value,

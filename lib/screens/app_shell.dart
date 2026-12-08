@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use -- material_ui migration waits until youtube_player_iframe and speech_to_text move too (see AUTOPILOT.md)
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'learning_planner_pages.dart';
@@ -130,10 +131,10 @@ class _AppShellState extends State<AppShell> {
             final status = !widget.store.cloudConfigured
               ? 'Your data is saved on this phone.'
               : widget.store.syncError != null
-                ? 'Sync issue: ' + widget.store.syncError!
+                ? 'Sync issue: ${widget.store.syncError!}'
                 : widget.store.syncing ? 'Syncing…'
                 : widget.store.lastSyncedAt == null ? 'Cloud sync is ready.'
-                : 'Last synced: ' + widget.store.lastSyncedAt.toString();
+                : 'Last synced: ${widget.store.lastSyncedAt}';
             return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Account and sync', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
@@ -224,7 +225,7 @@ class HomePage extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('YOUR LEARNING & RESEARCH WORKSPACE', style: TextStyle(color: Colors.white70, fontSize: 10, letterSpacing: 1)),
           const SizedBox(height: 10),
-          Text(greeting + '.', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w800)),
+          Text('$greeting.', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w800)),
           const Text('Custom timetable · CTF · DSA · Research', style: TextStyle(color: Colors.white70)),
           const SizedBox(height: 18),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -273,8 +274,8 @@ class HomePage extends StatelessWidget {
               style: const TextStyle(fontWeight: FontWeight.w800)),
           subtitle: Text(nextLesson == null
               ? 'Great work. Revisit notes any time.'
-              : nextLesson.area + ' · ' + nextLesson.title),
-          trailing: Text(solvedIds.length.toString() + '/' + lessons.length.toString(),
+              : '${nextLesson.area} · ${nextLesson.title}'),
+          trailing: Text('${solvedIds.length}/${lessons.length}',
               style: const TextStyle(fontWeight: FontWeight.w800, color: accent)),
         ),
       ),
@@ -297,7 +298,7 @@ class HomePage extends StatelessWidget {
         updates: researchLogs.where((e) => e['project'] == p).length,
       )),
       const SizedBox(height: 12),
-      SectionLabel('Upcoming reminders', reminders.length.toString() + ' active'),
+      SectionLabel('Upcoming reminders', '${reminders.length} active'),
       if (reminders.isEmpty) const EmptyPanel('Add CTF registrations, research deadlines or study reminders.')
       else ...reminders.take(3).map((e) => ReminderCard(item: e,
         onToggle: () => store.update(e, {'done': true, 'doneAt': DateTime.now().toUtc().toIso8601String()}), onDelete: () => store.remove(e))),
@@ -350,12 +351,12 @@ class ReminderPage extends StatelessWidget {
       const SizedBox(height: 13),
       FilledButton.icon(onPressed: () => addReminder(context, store), icon: const Icon(Icons.add_alarm), label: const Text('Create reminder')),
       const SizedBox(height: 17),
-      SectionLabel('Upcoming', active.length.toString() + ' active'),
+      SectionLabel('Upcoming', '${active.length} active'),
       if (active.isEmpty) const EmptyPanel('No active reminders. Add a deadline or task.')
       else ...active.map((e) => ReminderCard(item: e, onToggle: () => store.update(e, {'done': true, 'doneAt': DateTime.now().toUtc().toIso8601String()}), onDelete: () => store.remove(e))),
       if (done.isNotEmpty) ...[
         const SizedBox(height: 12),
-        SectionLabel('Completed', done.length.toString() + ' done'),
+        SectionLabel('Completed', '${done.length} done'),
         ...done.map((e) => ReminderCard(item: e, onToggle: () => store.update(e, {'done': false, 'doneAt': null}), onDelete: () => store.remove(e))),
       ],
     ]);
@@ -414,7 +415,7 @@ Future<void> addActivity(BuildContext context, WorkspaceStore store, {String cat
       title: const Text('Log an activity'),
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
         if (project == null) DropdownButtonFormField<String>(
-          value: selected,
+          initialValue: selected,
           decoration: const InputDecoration(labelText: 'Category'),
           items: const ['CTF', 'LeetCode', 'Contest', 'Research'].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
           onChanged: (v) => setDialog(() => selected = v ?? selected),
@@ -461,7 +462,7 @@ Future<void> addReminder(BuildContext context, WorkspaceStore store) async {
             if (picked != null) setDialog(() => due = DateTime(picked.year, picked.month, picked.day, due.hour, due.minute));
           },
           icon: const Icon(Icons.calendar_today),
-          label: Text(due.day.toString().padLeft(2,'0') + '/' + due.month.toString().padLeft(2,'0') + '/' + due.year.toString()),
+          label: Text('${due.day.toString().padLeft(2,'0')}/${due.month.toString().padLeft(2,'0')}/${due.year}'),
         ),
         OutlinedButton.icon(
           onPressed: () async {
@@ -469,7 +470,7 @@ Future<void> addReminder(BuildContext context, WorkspaceStore store) async {
             if (picked != null) setDialog(() => due = DateTime(due.year, due.month, due.day, picked.hour, picked.minute));
           },
           icon: const Icon(Icons.schedule),
-          label: Text('Time: ' + TimeOfDay.fromDateTime(due).format(context)),
+          label: Text('Time: ${TimeOfDay.fromDateTime(due).format(context)}'),
         ),
       ])),
       actions: [
@@ -542,7 +543,7 @@ class ProgressPanel extends StatelessWidget {
       child: Column(children: [
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text(done.toString() + '/' + total.toString(), style: const TextStyle(color: accent, fontWeight: FontWeight.w800)),
+          Text('$done/$total', style: const TextStyle(color: accent, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 8),
         ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: fraction, minHeight: 7, backgroundColor: const Color(0xFFE4E7F5), color: accent)),
@@ -577,8 +578,7 @@ class ReminderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final due = dateOf(item['dueAt'])?.toLocal();
     final stamp = due == null ? 'No due date' :
-      due.day.toString().padLeft(2,'0') + '/' + due.month.toString().padLeft(2,'0') + '/' +
-      due.year.toString() + ' · ' + TimeOfDay.fromDateTime(due).format(context);
+      '${due.day.toString().padLeft(2,'0')}/${due.month.toString().padLeft(2,'0')}/${due.year} · ${TimeOfDay.fromDateTime(due).format(context)}';
     final done = item['done'] == true;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),

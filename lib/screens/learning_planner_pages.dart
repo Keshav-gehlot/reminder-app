@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use -- material_ui migration waits until youtube_player_iframe and speech_to_text move too (see AUTOPILOT.md)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -913,11 +914,11 @@ class _CustomTimetablePageState extends State<CustomTimetablePage> {
       FilledButton.icon(onPressed:()=>_edit(context),icon:const Icon(Icons.add),label:const Text('Add study session')),
       if(sessions.isEmpty) const Padding(padding:EdgeInsets.all(22),child:Text('Your timetable is empty. Add the days, times, subjects and goals that fit your routine.',textAlign:TextAlign.center))
       else ...days.where((d)=>grouped[d]!.isNotEmpty).map((d)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Padding(padding:const EdgeInsets.only(top:14,bottom:6),child:Text(d==days[DateTime.now().weekday-1]?d+' · Today':d,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:d==days[DateTime.now().weekday-1]?_accent:null))),
+        Padding(padding:const EdgeInsets.only(top:14,bottom:6),child:Text(d==days[DateTime.now().weekday-1]?'$d · Today':d,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:d==days[DateTime.now().weekday-1]?_accent:null))),
         ...grouped[d]!.map((item)=>Card(child:ListTile(
           leading:const Icon(Icons.schedule,color:_accent),
           title:Text(_str(item['title']),style:const TextStyle(fontWeight:FontWeight.w700)),
-          subtitle:Text(_str(item['startTime'])+' · '+_str(item['duration'])+' min · '+_str(item['subject'])),
+          subtitle:Text('${_str(item['startTime'])} · ${_str(item['duration'])} min · ${_str(item['subject'])}'),
           trailing:PopupMenuButton<String>(onSelected:(v)=>v=='edit'?_edit(context,item:item):widget.store.remove(item),
             itemBuilder:(_)=>const [PopupMenuItem(value:'edit',child:Text('Edit')),PopupMenuItem(value:'delete',child:Text('Delete'))]),
         ))),
@@ -934,12 +935,12 @@ class _CustomTimetablePageState extends State<CustomTimetablePage> {
       title:Text(item==null?'Add study session':'Edit study session'),
       content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
         TextField(controller:title,decoration:const InputDecoration(labelText:'Session / goal')),
-        DropdownButtonFormField<String>(value:day,decoration:const InputDecoration(labelText:'Day'),items:days.map((d)=>DropdownMenuItem(value:d,child:Text(d))).toList(),onChanged:(v)=>setDialog(()=>day=v??day)),
-        DropdownButtonFormField<String>(value:subject,decoration:const InputDecoration(labelText:'Subject'),items:const ['CTF','DSA','AI/ML','Research','Revision','Contest','Other'].map((d)=>DropdownMenuItem(value:d,child:Text(d))).toList(),onChanged:(v)=>setDialog(()=>subject=v??subject)),
+        DropdownButtonFormField<String>(initialValue:day,decoration:const InputDecoration(labelText:'Day'),items:days.map((d)=>DropdownMenuItem(value:d,child:Text(d))).toList(),onChanged:(v)=>setDialog(()=>day=v??day)),
+        DropdownButtonFormField<String>(initialValue:subject,decoration:const InputDecoration(labelText:'Subject'),items:const ['CTF','DSA','AI/ML','Research','Revision','Contest','Other'].map((d)=>DropdownMenuItem(value:d,child:Text(d))).toList(),onChanged:(v)=>setDialog(()=>subject=v??subject)),
         ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.access_time),title:const Text('Start time'),trailing:Text(time,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:16)),onTap:() async {
           final parts=time.split(':');
           final picked=await showTimePicker(context:ctx,initialTime:TimeOfDay(hour:int.parse(parts[0]),minute:int.parse(parts[1])));
-          if(picked!=null) setDialog(()=>time=picked.hour.toString().padLeft(2,'0')+':'+picked.minute.toString().padLeft(2,'0'));
+          if(picked!=null) setDialog(()=>time='${picked.hour.toString().padLeft(2,'0')}:${picked.minute.toString().padLeft(2,'0')}');
         }),
         TextField(controller:duration,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Duration in minutes')),
       ])),
