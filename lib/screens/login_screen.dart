@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [AppColors.primaryDark, AppColors.primary]),
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: const Icon(Icons.track_changes, color: Colors.white, size: 40),

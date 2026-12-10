@@ -7,14 +7,16 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/crash_log.dart';
 import '../services/news_service.dart';
 import '../services/accounts_service.dart';
+import '../services/home_widget_sync.dart';
 import 'accounts_page.dart';
 import 'home_extras.dart';
 import '../theme.dart';
+import '../widgets/glass_nav_bar.dart';
 import '../widgets/voice_sheet.dart';
 
 import '../data/workspace_store.dart';
 
-const accent = Color(0xFF4F46E5);
+const accent = Color(0xFF1F5E4B);
 const appBuild = String.fromEnvironment('APP_BUILD', defaultValue: 'dev');
 String txt(dynamic value) => value?.toString() ?? '';
 DateTime? dateOf(dynamic value) => value is String ? DateTime.tryParse(value) : null;
@@ -49,6 +51,16 @@ class _AppShellState extends State<AppShell> {
       await AccountsService.migrateLegacy(widget.store);
       await AccountsService.refreshStale(widget.store);
     });
+    widget.store.addListener(_pushWidget);
+    _pushWidget();
+  }
+
+  void _pushWidget() => HomeWidgetSync.push(widget.store);
+
+  @override
+  void dispose() {
+    widget.store.removeListener(_pushWidget);
+    super.dispose();
   }
 
   static const titles = ['CyberTrack', 'Study', 'Plan', 'Track'];
@@ -84,10 +96,10 @@ class _AppShellState extends State<AppShell> {
                   tooltip: 'Account and sync',
                   icon: CircleAvatar(
                     radius: 17,
-                    backgroundColor: signedIn ? accent : const Color(0xFFE3E6F0),
+                    backgroundColor: signedIn ? accent : const Color(0xFFE2DED3),
                     child: signedIn && email.isNotEmpty
                         ? Text(email[0].toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800))
-                        : const Icon(Icons.person_outline, size: 20, color: Color(0xFF6B7085)),
+                        : const Icon(Icons.person_outline, size: 20, color: Color(0xFF6E6A60)),
                   ),
                 ),
               );
@@ -104,14 +116,15 @@ class _AppShellState extends State<AppShell> {
         onPressed: () => openVoiceAssistant(context, widget.store, (i) => setState(() => tab = i)),
         child: const Icon(Icons.mic),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab,
-        onDestinationSelected: (v) => setState(() => tab = v),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Study'),
-          NavigationDestination(icon: Icon(Icons.event_note_outlined), selectedIcon: Icon(Icons.event_note), label: 'Plan'),
-          NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Track'),
+      extendBody: true,
+      bottomNavigationBar: GlassNavBar(
+        selected: tab,
+        onSelect: (v) => setState(() => tab = v),
+        items: const [
+          GlassNavItem(Icons.home_outlined, Icons.home, 'Home'),
+          GlassNavItem(Icons.school_outlined, Icons.school, 'Study'),
+          GlassNavItem(Icons.event_note_outlined, Icons.event_note, 'Plan'),
+          GlassNavItem(Icons.insights_outlined, Icons.insights, 'Track'),
         ],
       ),
     );
@@ -215,12 +228,12 @@ class HomePage extends StatelessWidget {
     final hour = DateTime.now().hour;
     final greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
-    return ListView(padding: const EdgeInsets.all(16), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       Container(
         padding: const EdgeInsets.all(21),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFF1E1B4B), Color(0xFF4F46E5)]),
-          borderRadius: BorderRadius.circular(22),
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(32),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('YOUR LEARNING & RESEARCH WORKSPACE', style: TextStyle(color: Colors.white70, fontSize: 10, letterSpacing: 1)),
@@ -268,7 +281,7 @@ class HomePage extends StatelessWidget {
         child: ListTile(
           onTap: () => onOpenTab(1),
           leading: const CircleAvatar(
-              backgroundColor: Color(0xFFEEF0FF),
+              backgroundColor: Color(0xFFE3EEE7),
               child: Icon(Icons.menu_book_outlined, color: accent)),
           title: Text(nextLesson == null ? 'All study topics solved' : 'Continue learning',
               style: const TextStyle(fontWeight: FontWeight.w800)),
@@ -314,7 +327,7 @@ class PracticePage extends StatelessWidget {
     final logs = store.ofKind('log')..sort((a,b) => txt(b['updatedAt']).compareTo(txt(a['updatedAt'])));
     final ctf = logs.where((e) => e['category'] == 'CTF').length;
     final coding = logs.where((e) => e['category'] == 'LeetCode' || e['category'] == 'Contest').length;
-    return ListView(padding: const EdgeInsets.all(16), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       const PageHeading('Practice log', 'Record CTF challenges, writeups, LeetCode problems and coding contests.'),
       Row(children: [
         Expanded(child: MetricBox('CTF entries', ctf.toString(), Icons.flag, Colors.green)),
@@ -345,7 +358,7 @@ class ReminderPage extends StatelessWidget {
       (dateOf(a['dueAt']) ?? DateTime(2100)).compareTo(dateOf(b['dueAt']) ?? DateTime(2100)));
     final active = reminders.where((e) => e['done'] != true).toList();
     final done = reminders.where((e) => e['done'] == true).toList();
-    return ListView(padding: const EdgeInsets.all(16), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       const PageHeading('Reminders', 'Create study reminders and deadlines. Notifications are scheduled on this device.'),
       const InfoPanel('Reminder records sync to your account. Each Android device schedules its own notification when it receives the reminder.'),
       const SizedBox(height: 13),
@@ -370,7 +383,7 @@ class ResearchPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final logs = store.ofKind('log').where((e) => e['category'] == 'Research').toList()
       ..sort((a,b) => txt(b['updatedAt']).compareTo(txt(a['updatedAt'])));
-    return ListView(padding: const EdgeInsets.all(16), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       const PageHeading('Research workspace', 'Manage four parallel workstreams and record your research notes.'),
       ...projects.map((p) {
         final count = logs.where((e) => e['project'] == p).length;
@@ -524,7 +537,7 @@ class PageHeading extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 16),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF1F2340))),
+      Text(title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF1C1B19))),
       const SizedBox(height: 5),
       Text(subtitle, style: TextStyle(color: Colors.grey.shade700, fontSize: 12, height: 1.4)),
     ]),
@@ -539,14 +552,14 @@ class ProgressPanel extends StatelessWidget {
     final fraction = total == 0 ? 0.0 : done / total;
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: const Color(0xFFF7F8FC), borderRadius: BorderRadius.circular(13)),
+      decoration: BoxDecoration(color: const Color(0xFFF4F1EA), borderRadius: BorderRadius.circular(13)),
       child: Column(children: [
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
           Text('$done/$total', style: const TextStyle(color: accent, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 8),
-        ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: fraction, minHeight: 7, backgroundColor: const Color(0xFFE4E7F5), color: accent)),
+        ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: fraction, minHeight: 7, backgroundColor: const Color(0xFFE2DED3), color: accent)),
       ]),
     );
   }
@@ -609,7 +622,7 @@ class ActivityCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        CircleAvatar(backgroundColor: const Color(0xFFEEF0FF), child: Icon(icon, color: accent, size: 19)),
+        CircleAvatar(backgroundColor: const Color(0xFFE3EEE7), child: Icon(icon, color: accent, size: 19)),
         const SizedBox(width: 10),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(txt(item['title']), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -630,11 +643,11 @@ class InfoPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity, padding: const EdgeInsets.all(13),
-    decoration: BoxDecoration(color: const Color(0xFFEEF0FF), borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: const Color(0xFFE3EEE7), borderRadius: BorderRadius.circular(14)),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Icon(Icons.info_outline, color: accent, size: 18),
       const SizedBox(width: 9),
-      Expanded(child: Text(text, style: const TextStyle(color: Color(0xFF3730A3), fontSize: 11, height: 1.4))),
+      Expanded(child: Text(text, style: const TextStyle(color: Color(0xFF123B2F), fontSize: 11, height: 1.4))),
     ]),
   );
 }
@@ -850,7 +863,7 @@ class NewsPage extends StatelessWidget {
     final tech = items.where((i) => !i.cyber).toList();
     return Scaffold(
       appBar: AppBar(title: const Text("Today's tech news")),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 120), children: [
         Text('${items.length} stories · ${cyber.length} cybersecurity, ${tech.length} tech', style: const TextStyle(color: AppColors.muted)),
         const SizedBox(height: 8),
         _NewsGroup(label: 'Cybersecurity', color: AppColors.danger, items: cyber),

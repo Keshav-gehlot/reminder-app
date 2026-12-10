@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="goal_widget_bg">#F4F1EA</color>
+    <color name="goal_widget_ink">#1C1B19</color>
+    <color name="goal_widget_muted">#6E6A60</color>
+    <color name="goal_widget_track">#E2DED3</color>
+    <color name="goal_widget_fill">#1F5E4B</color>
+    <dimen name="goal_widget_radius">24dp</dimen>
+    <string name="goal_open">Today\'s goal</string>
+    <string name="goal_met">Goal met today</string>
+    <string name="goal_topics_label">Topics</string>
+    <string name="goal_problems_label">Practice problems</string>
+    <string name="goal_widget_description">Today\'s study goal at a glance</string>
+</resources>

@@ -115,7 +115,7 @@ class _QuizViewState extends State<QuizView> with AutomaticKeepAliveClientMixin 
     final score = [for (var i = 0; i < qs.length; i++) if (picked[i] == qs[i].answer) 1].length;
     final finished = picked.length == qs.length;
     final best = (_progressFor(widget.store, widget.lesson)?['quizBest'] as num?)?.toInt();
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       Row(children: [
         Text('${picked.length} of ${qs.length} answered',
             style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.muted, fontFeatures: [FontFeature.tabularFigures()])),
@@ -235,7 +235,7 @@ class _StudyPageState extends State<StudyPage> {
       return q.isEmpty || t.title.toLowerCase().contains(q) || t.summary.toLowerCase().contains(q);
     }).toList();
 
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 120), children: [
       SegmentedButton<String>(
         style: SegmentedButton.styleFrom(minimumSize: const Size(0, 46)),
         segments: const [
@@ -302,7 +302,7 @@ class _UpNextCard extends StatelessWidget {
           child: Ink(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [AppColors.primaryDark, AppColors.primary]),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -603,7 +603,7 @@ class _LessonPageState extends State<LessonPage> {
 
   Widget learnTab() {
     final t = widget.lesson;
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       LessonVideo(videoId: t.videoId, title: t.videoTitle),
       const SizedBox(height: 18),
       Wrap(spacing: 8, runSpacing: 8, children: [
@@ -672,7 +672,7 @@ class _LessonPageState extends State<LessonPage> {
     final done = progress?['done'] == true;
     final shown = ((progress?['hints'] as num?)?.toInt() ?? 0).clamp(0, t.hints.length);
     const labels = ['Gentle nudge', 'Bigger hint', 'Almost there'];
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       reviewCard(),
       Container(
         padding: const EdgeInsets.all(16),
@@ -765,7 +765,7 @@ class _LessonPageState extends State<LessonPage> {
           'TryHackMe' => AppColors.danger,
           _ => AppColors.success,
         };
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
       Text(t.area == 'CTF' ? 'Hands-on labs' : (t.area == 'AI' ? 'Hands-on courses' : 'Practice problems'),
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
       const SizedBox(height: 4),
@@ -907,7 +907,7 @@ class _CustomTimetablePageState extends State<CustomTimetablePage> {
     });
     final grouped=<String,List<Map<String,dynamic>>>{for(final d in days)d:[]};
     for(final item in sessions){grouped.putIfAbsent(_str(item['day']),()=>[]).add(item);}
-    return ListView(padding:const EdgeInsets.all(16),children:[
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),children:[
       const Text('My timetable',style:TextStyle(fontSize:24,fontWeight:FontWeight.w800)),
       const Text('Build your own weekly routine. No default timetable is imposed.'),
       const SizedBox(height:12),

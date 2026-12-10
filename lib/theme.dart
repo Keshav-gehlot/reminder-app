@@ -2,22 +2,24 @@
 import 'package:flutter/material.dart';
 
 /// Design tokens: one place for every colour, radius and text style.
+/// "Lab notebook": warm paper, near-black ink, a deep field-green primary
+/// and a burnt-orange accent kept to small marks (FAB, warnings, streaks).
 class AppColors {
-  static const primary = Color(0xFF4F46E5);
-  static const primaryDark = Color(0xFF312E81);
-  static const primarySoft = Color(0xFFEEF0FF);
-  static const accent = Color(0xFFD97706);
+  static const primary = Color(0xFF1F5E4B);
+  static const primaryDark = Color(0xFF123B2F);
+  static const primarySoft = Color(0xFFE3EEE7);
+  static const accent = Color(0xFFB4530F);
   static const accentSoft = Color(0xFFFFF4E0);
   static const success = Color(0xFF15803D);
   static const successSoft = Color(0xFFE7F7EC);
   static const warning = Color(0xFFB45309);
   static const warningSoft = Color(0xFFFFF6E5);
   static const danger = Color(0xFFDC2626);
-  static const ink = Color(0xFF1B1E33);
-  static const muted = Color(0xFF6B7085);
-  static const line = Color(0xFFE3E6F0);
-  static const bg = Color(0xFFF6F7FB);
-  static const codeBg = Color(0xFF1E2033);
+  static const ink = Color(0xFF1C1B19);
+  static const muted = Color(0xFF6E6A60);
+  static const line = Color(0xFFE2DED3);
+  static const bg = Color(0xFFF4F1EA);
+  static const codeBg = Color(0xFF1D201E);
 }
 
 Color levelColor(String level) {
@@ -38,12 +40,14 @@ ThemeData buildTheme() {
     surface: Colors.white,
     surfaceTint: Colors.transparent,
   );
-  final radius = BorderRadius.circular(14);
+  final radius = BorderRadius.circular(16);
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.bg,
     textTheme: const TextTheme(
+      displaySmall: TextStyle(fontSize: 36, fontWeight: FontWeight.w900, color: AppColors.ink, letterSpacing: -1, height: 1.05),
+      headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.ink, letterSpacing: -0.6),
       headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.ink, letterSpacing: -0.3),
       titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink),
       titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink),
@@ -64,7 +68,7 @@ ThemeData buildTheme() {
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(24),
         side: const BorderSide(color: AppColors.line),
       ),
     ),
@@ -80,7 +84,7 @@ ThemeData buildTheme() {
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 52),
         textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        shape: const StadiumBorder(),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -89,8 +93,14 @@ ThemeData buildTheme() {
         foregroundColor: AppColors.ink,
         side: const BorderSide(color: AppColors.line),
         textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        shape: const StadiumBorder(),
       ),
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.accent,
+      foregroundColor: Colors.white,
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
     ),
     chipTheme: ChipThemeData(
       side: const BorderSide(color: AppColors.line),

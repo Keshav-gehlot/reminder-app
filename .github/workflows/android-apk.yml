@@ -2,7 +2,7 @@ name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ccr-*"]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,13 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --org com.keshavgehlot --project-name cybertrack12 .
           fi
+
+      - name: Add the home-screen widget
+        run: |
+          src=android/app/src/main
+          mkdir -p $src/kotlin/com/keshavgehlot/cybertrack12
+          cp android_widget/kotlin/GoalWidgetProvider.kt $src/kotlin/com/keshavgehlot/cybertrack12/
+          cp -r android_widget/res/. $src/res/
 
       - name: Configure Android notifications
         shell: bash
@@ -81,6 +88,16 @@ jobs:
                   '<action android:name="android.intent.action.QUICKBOOT_POWERON"/>'
                   '<action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>'
                   '</intent-filter></receiver>\n'
+                  '</application>',
+                  1,
+              )
+          if 'GoalWidgetProvider' not in text:
+              text = text.replace(
+                  '</application>',
+                  '        <receiver android:name=".GoalWidgetProvider" android:exported="false">'
+                  '<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>'
+                  '<meta-data android:name="android.appwidget.provider" android:resource="@xml/goal_widget_info"/>'
+                  '</receiver>\n'
                   '</application>',
                   1,
               )
@@ -161,6 +178,7 @@ jobs:
           retention-days: 30
 
       - name: Publish APK as GitHub Release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -171,6 +189,7 @@ jobs:
             --notes "Release APK from commit ${{ github.sha }}. Install over the previous build when the signing secrets are set. Emulator screenshots are attached when the screenshot step succeeds."
 
       - name: Enable KVM for the emulator
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -178,6 +197,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Emulator screenshots
+        if: github.ref == 'refs/heads/main'
         id: shots
         continue-on-error: true
         timeout-minutes: 25
@@ -193,6 +213,7 @@ jobs:
           script: flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/app_screens_test.dart
 
       - name: Attach screenshots to the release
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

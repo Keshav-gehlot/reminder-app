@@ -172,7 +172,7 @@ class _CodeBlock extends StatelessWidget {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: SelectableText(code,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.5, color: Color(0xFFE6E8F2))),
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.5, color: Color(0xFFE2DED3))),
         ),
       );
 }

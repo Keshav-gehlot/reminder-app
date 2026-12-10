@@ -161,7 +161,7 @@ class _AccountsPageState extends State<AccountsPage> {
       animation: widget.store,
       builder: (context, _) {
         final linkedCount = Platform.values.where((p) => AccountsService.linked(widget.store, p) != null).length;
-        return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), children: [
+        return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 120), children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Expanded(
               child: Text(
