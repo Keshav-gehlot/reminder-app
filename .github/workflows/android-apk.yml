@@ -30,7 +30,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.50.0"
+          flutter-version: "3.50.2"
           channel: stable
           cache: true
 
@@ -113,6 +113,9 @@ jobs:
                   1,
               )
           text = text.replace('android:label="cybertrack12"', 'android:label="CyberTrack 12"')
+          # Security: keep the Supabase session and local data out of cloud/adb backups.
+          if 'android:allowBackup' not in text:
+              text = text.replace('<application', '<application android:allowBackup="false"', 1)
           manifest.write_text(text)
 
           gradle = Path("android/app/build.gradle.kts")
